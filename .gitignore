@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Production build output
+dist/
+dist-ssr/
+.playable-staging/
+orb-clash-playable.zip
+
+# Test & Coverage
+coverage/
+
+# Environment & Cache
+.env
+.env.local
+.env.*.local
+*.log
+
+# Editor & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deployment
+.vercel/
+.netlify/
