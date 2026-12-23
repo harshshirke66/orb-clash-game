@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORB CLASH — YouTube Playables SDK Test Harness</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        height: 100vh;
+        background: #090c16;
+        color: #e0e8f5;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        overflow: hidden;
+      }
+      #sidebar {
+        width: 360px;
+        background: #0d1222;
+        border-right: 1px solid #1c2742;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        overflow-y: auto;
+      }
+      h1 {
+        font-size: 18px;
+        color: #00d2ff;
+        margin-bottom: 4px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      .subtitle {
+        font-size: 11px;
+        color: #8b9bb4;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      .section {
+        background: #12182b;
+        border: 1px solid #1f2c4a;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #00ff88;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .status-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid #19233c;
+      }
+      .status-row:last-child {
+        border-bottom: none;
+      }
+      .badge {
+        font-weight: bold;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 10px;
+      }
+      .badge-waiting {
+        background: #332b10;
+        color: #ffd600;
+      }
+      .badge-ok {
+        background: #0f3824;
+        color: #00ff88;
+      }
+      .btn {
+        width: 100%;
+        padding: 10px 14px;
+        margin-top: 8px;
+        background: #1a2540;
+        border: 1px solid #283a62;
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .btn:hover {
+        background: #00d2ff;
+        color: #051020;
+        border-color: #00d2ff;
+      }
+      .btn-danger {
+        border-color: #ff3366;
+        color: #ff3366;
+      }
+      .btn-danger:hover {
+        background: #ff3366;
+        color: #ffffff;
+      }
+      #game-frame-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #05070d;
+        position: relative;
+        padding: 20px;
+      }
+      .viewport-toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .vp-btn {
+        background: #11182c;
+        border: 1px solid #202d4b;
+        color: #8fa2c2;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .vp-btn.active {
+        background: #00d2ff;
+        color: #061122;
+        border-color: #00d2ff;
+      }
+      #game-frame {
+        width: 100%;
+        height: 100%;
+        max-width: 1200px;
+        border: 1px solid #1a2642;
+        border-radius: 12px;
+        box-shadow: 0 0 40px rgba(0, 210, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+      #log-output {
+        font-family: monospace;
+        font-size: 10px;
+        color: #7d90b0;
+        max-height: 120px;
+        overflow-y: auto;
+        background: #080b15;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #162038;
+      }
+      .log-entry {
+        margin-bottom: 4px;
+      }
+      .log-entry.score {
+        color: #ffd600;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sidebar">
+      <h1>YOUTUBE PLAYABLES</h1>
+      <div class="subtitle">Official SDK v1 Test Harness</div>
+
+      <!-- LIFECYCLE MONITOR -->
+      <div class="section">
+        <div class="section-title">⚡ LIFECYCLE MONITOR</div>
+        <div class="status-row">
+          <span>firstFrameReady()</span>
+          <span id="badge-first-frame" class="badge badge-waiting">WAITING</span>
+        </div>
+        <div class="status-row">
+          <span>gameReady()</span>
+          <span id="badge-game-ready" class="badge badge-waiting">WAITING</span>
+        </div>
+      </div>
+
+      <!-- PLATFORM EVENTS SIMULATOR -->
+      <div class="section">
+        <div class="section-title">🎮 PLATFORM EVENTS</div>
+        <button id="btn-pause" class="btn">Simulate onPause()</button>
+        <button id="btn-resume" class="btn">Simulate onResume()</button>
+        <button id="btn-audio-toggle" class="btn">Toggle Audio: <span id="audio-state">ENABLED</span></button>
+      </div>
+
+      <!-- CLOUD SAVE INSPECTOR -->
+      <div class="section">
+        <div class="section-title">☁️ CLOUD SAVE STORAGE</div>
+        <div class="status-row">
+          <span>Saved Cloud State:</span>
+          <span id="badge-save-status" class="badge badge-ok">0 bytes</span>
+        </div>
+        <button id="btn-clear-save" class="btn btn-danger">Clear Cloud Save</button>
+      </div>
+
+      <!-- RECENT SDK LOGS -->
+      <div class="section" style="flex: 1; display: flex; flex-direction: column;">
+        <div class="section-title">📋 SDK EVENT LOG</div>
+        <div id="log-output" style="flex: 1;"></div>
+      </div>
+    </div>
+
+    <!-- MAIN GAME PREVIEW AREA -->
+    <div id="game-frame-container">
+      <div class="viewport-toolbar">
+        <button class="vp-btn active" onclick="setViewport('100%', '100%', this)">🖥️ Fullscreen Desktop</button>
+        <button class="vp-btn" onclick="setViewport('450px', '800px', this)">📱 Mobile Portrait</button>
+        <button class="vp-btn" onclick="setViewport('820px', '480px', this)">📱 Mobile Landscape</button>
+        <button class="vp-btn" onclick="setViewport('768px', '960px', this)">📟 Tablet</button>
+      </div>
+      <iframe id="game-frame" src="/" frameborder="0"></iframe>
+    </div>
+
+    <script>
+      // Mock Cloud Storage & State
+      let cloudSaveData = null;
+      let isAudioEnabled = true;
+      const audioListeners = [];
+      const pauseListeners = [];
+      const resumeListeners = [];
+
+      function log(msg, type = '') {
+        const out = document.getElementById('log-output');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry ' + type;
+        const time = new Date().toLocaleTimeString();
+        entry.textContent = `[${time}] ${msg}`;
+        out.appendChild(entry);
+        out.scrollTop = out.scrollHeight;
+      }
+
+      // Define window.ytgame in the parent window, and inject into iframe when loaded
+      window.ytgame = {
+        IN_PLAYABLES_ENV: true,
+        game: {
+          firstFrameReady: () => {
+            document.getElementById('badge-first-frame').textContent = 'CALLED (OK)';
+            document.getElementById('badge-first-frame').className = 'badge badge-ok';
+            log('ytgame.game.firstFrameReady() called');
+          },
+          gameReady: () => {
+            document.getElementById('badge-game-ready').textContent = 'CALLED (OK)';
+            document.getElementById('badge-game-ready').className = 'badge badge-ok';
+            log('ytgame.game.gameReady() called');
+          },
+          loadData: async () => {
+            log('ytgame.game.loadData() -> ' + (cloudSaveData ? 'Data loaded' : 'null'));
+            return cloudSaveData;
+          },
+          saveData: async (data) => {
+            cloudSaveData = data;
+            const size = new Blob([data]).size;
+            document.getElementById('badge-save-status').textContent = size + ' bytes';
+            log(`ytgame.game.saveData() [${size} bytes]`);
+          }
+        },
+        system: {
+          isAudioEnabled: () => isAudioEnabled,
+          onAudioEnabledChange: (cb) => {
+            audioListeners.push(cb);
+            log('Registered onAudioEnabledChange listener');
+          },
+          onPause: (cb) => {
+            pauseListeners.push(cb);
+            log('Registered onPause listener');
+          },
+          onResume: (cb) => {
+            resumeListeners.push(cb);
+            log('Registered onResume listener');
+          }
+        },
+        engagement: {
+          sendScore: async (scoreObj) => {
+            log(`🏆 ytgame.engagement.sendScore({ value: ${scoreObj.value} })`, 'score');
+          }
+        }
+      };
+
+      // Button Handlers
+      document.getElementById('btn-pause').onclick = () => {
+        log('Platform triggered pause event');
+        pauseListeners.forEach((cb) => cb());
+      };
+
+      document.getElementById('btn-resume').onclick = () => {
+        log('Platform triggered resume event');
+        resumeListeners.forEach((cb) => cb());
+      };
+
+      document.getElementById('btn-audio-toggle').onclick = () => {
+        isAudioEnabled = !isAudioEnabled;
+        document.getElementById('audio-state').textContent = isAudioEnabled ? 'ENABLED' : 'MUTED';
+        log('Platform audio changed to ' + (isAudioEnabled ? 'ENABLED' : 'MUTED'));
+        audioListeners.forEach((cb) => cb(isAudioEnabled));
+      };
+
+      document.getElementById('btn-clear-save').onclick = () => {
+        cloudSaveData = null;
+        document.getElementById('badge-save-status').textContent = '0 bytes';
+        log('Cleared cloud save data');
+      };
+
+      function setViewport(w, h, btn) {
+        const frame = document.getElementById('game-frame');
+        frame.style.width = w;
+        frame.style.height = h;
+        document.querySelectorAll('.vp-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        log(`Viewport set to ${w} x ${h}`);
+      }
+
+      // Inject ytgame into iframe
+      const frame = document.getElementById('game-frame');
+      frame.onload = () => {
+        try {
+          frame.contentWindow.ytgame = window.ytgame;
+          log('Injected ytgame SDK into game frame successfully');
+        } catch (e) {
+          console.error(e);
+        }
+      };
+    </script>
+  </body>
+</html>
+
