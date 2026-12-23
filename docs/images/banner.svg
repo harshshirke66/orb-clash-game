@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0d1b36"/>
+      <stop offset="100%" stop-color="#070913"/>
+    </radialGradient>
+    <radialGradient id="cyanHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF3366" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FF3366" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="greenHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF88" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD600" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFD600" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGlow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#16233d" stroke-width="1.5"/>
+
+  <!-- Subtle Grid -->
+  <path d="M120 0v320M240 0v320M360 0v320M480 0v320M600 0v320M720 0v320M840 0v320M960 0v320M1080 0v320M0 80h1200M0 160h1200M0 240h1200" stroke="#121d33" stroke-width="1" opacity="0.6"/>
+
+  <!-- Left & Right Minimal Orbs -->
+  <circle cx="170" cy="115" r="76" fill="url(#goldHalo)"/>
+  <circle cx="170" cy="115" r="14" fill="#FFD600"/>
+  <circle cx="165" cy="110" r="4" fill="#FFFFFF" opacity="0.8"/>
+
+  <circle cx="230" cy="225" r="68" fill="url(#redHalo)"/>
+  <circle cx="230" cy="225" r="16" fill="#FF3366"/>
+  <circle cx="225" cy="220" r="4.5" fill="#FFFFFF" opacity="0.8"/>
+
+  <circle cx="1020" cy="110" r="76" fill="url(#cyanHalo)"/>
+  <circle cx="1020" cy="110" r="15" fill="#00D2FF"/>
+  <circle cx="1015" cy="105" r="4" fill="#FFFFFF" opacity="0.8"/>
+
+  <circle cx="965" cy="220" r="72" fill="url(#greenHalo)"/>
+  <circle cx="965" cy="220" r="16" fill="#00FF88"/>
+  <circle cx="960" cy="215" r="4.5" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Center Crest -->
+  <circle cx="600" cy="84" r="34" fill="none" stroke="#1c355e" stroke-width="1.5"/>
+  <circle cx="600" cy="84" r="22" fill="none" stroke="#00D2FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="600" cy="84" r="9" fill="#FFFFFF"/>
+  <circle cx="578" cy="66" r="5" fill="#00FF88"/>
+  <circle cx="622" cy="66" r="5" fill="#FFD600"/>
+  <circle cx="578" cy="102" r="5" fill="#00D2FF"/>
+  <circle cx="622" cy="102" r="5" fill="#FF3366"/>
+
+  <!-- Title -->
+  <text x="600" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="60" fill="#FFFFFF" letter-spacing="4">ORB CLASH</text>
+
+  <!-- Subtitle Pill -->
+  <line x1="350" y1="214" x2="468" y2="214" stroke="#0e4a6b" stroke-width="1.5"/>
+  <line x1="732" y1="214" x2="850" y2="214" stroke="#0e4a6b" stroke-width="1.5"/>
+  <rect x="480" y="198" width="240" height="32" rx="16" fill="#091628" stroke="#00D2FF" stroke-width="1.5"/>
+  <text x="600" y="218" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="12" fill="#00D2FF" letter-spacing="2.5">CHAIN REACTION TACTICS</text>
+
+  <!-- Tagline -->
+  <text x="600" y="264" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="13" fill="#8E9BB0" letter-spacing="3.5">PLACE  |  EXPLODE  |  CAPTURE  |  DOMINATE</text>
+</svg>

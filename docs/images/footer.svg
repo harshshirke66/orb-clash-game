@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070913" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#00D2FF" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#00D2FF" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#00D2FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#070913" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="140" rx="14" fill="#070913"/>
+  <rect x="1" y="1" width="1198" height="138" rx="13" fill="none" stroke="#16233d" stroke-width="1.2"/>
+
+  <!-- Subtle Grid -->
+  <path d="M150 0v140M300 0v140M450 0v140M600 0v140M750 0v140M900 0v140M1050 0v140M0 70h1200" stroke="#10192d" stroke-width="1" opacity="0.6"/>
+
+  <!-- Center Horizon Line -->
+  <rect x="140" y="54" width="920" height="1.5" fill="url(#lineGrad)"/>
+
+  <!-- 4 Player Orbs -->
+  <circle cx="480" cy="55" r="14" fill="#FF3366" opacity="0.18"/>
+  <circle cx="480" cy="55" r="6" fill="#FF3366"/>
+
+  <circle cx="560" cy="55" r="14" fill="#00D2FF" opacity="0.18"/>
+  <circle cx="560" cy="55" r="6" fill="#00D2FF"/>
+
+  <circle cx="640" cy="55" r="14" fill="#00FF88" opacity="0.18"/>
+  <circle cx="640" cy="55" r="6" fill="#00FF88"/>
+
+  <circle cx="720" cy="55" r="14" fill="#FFD600" opacity="0.18"/>
+  <circle cx="720" cy="55" r="6" fill="#FFD600"/>
+
+  <!-- Footer Label -->
+  <text x="600" y="98" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="13" fill="#CBD5E1" letter-spacing="2.5">ORB CLASH  •  BUILT BY HARSH SHIRKE</text>
+</svg>
