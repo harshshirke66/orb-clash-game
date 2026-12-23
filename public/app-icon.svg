@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e172c"/>
+      <stop offset="50%" stop-color="#080d1a"/>
+      <stop offset="100%" stop-color="#04060d"/>
+    </linearGradient>
+
+    <!-- Cyan Glow -->
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#0099ff" stop-opacity="0.8"/>
+      <stop offset="85%" stop-color="#0055ff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0055ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Red Orb Glow -->
+    <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d79"/>
+      <stop offset="60%" stop-color="#ff0044"/>
+      <stop offset="100%" stop-color="#990022"/>
+    </radialGradient>
+
+    <!-- Gold Orb Glow -->
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff275"/>
+      <stop offset="60%" stop-color="#ffd600"/>
+      <stop offset="100%" stop-color="#cc8800"/>
+    </radialGradient>
+
+    <!-- Emerald Orb Glow -->
+    <radialGradient id="greenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#55ffaa"/>
+      <stop offset="60%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#009944"/>
+    </radialGradient>
+
+    <!-- Cyber Shield Shadow -->
+    <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Chassis Background with Rounded App Icon Corners -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="504" height="504" rx="104" fill="none" stroke="#00d2ff" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- Subtle Cyber Grid -->
+  <path d="M64 0v512M128 0v512M192 0v512M256 0v512M320 0v512M384 0v512M448 0v512M0 64h512M0 128h512M0 192h512M0 256h512M0 320h512M0 384h512M0 448h512" stroke="#162544" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Energy Wave Rings -->
+  <circle cx="256" cy="236" r="190" fill="none" stroke="#00d2ff" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="256" cy="236" r="145" fill="none" stroke="#00d2ff" stroke-opacity="0.22" stroke-width="2.5" stroke-dasharray="12 10"/>
+  <circle cx="256" cy="236" r="105" fill="url(#cyanGlow)" opacity="0.45"/>
+
+  <!-- Orthogonal Explosion Shock Rays -->
+  <line x1="256" y1="90" x2="256" y2="382" stroke="#00ffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <line x1="110" y1="236" x2="402" y2="236" stroke="#00ffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Corner / Surrounding Orbiting Orbs -->
+  <!-- Top Red Orb -->
+  <circle cx="256" cy="116" r="32" fill="url(#redGlow)" filter="url(#glowFilter)"/>
+  <circle cx="248" cy="108" r="9" fill="#ffffff" opacity="0.75"/>
+
+  <!-- Right Gold Orb -->
+  <circle cx="376" cy="236" r="32" fill="url(#goldGlow)" filter="url(#glowFilter)"/>
+  <circle cx="368" cy="228" r="9" fill="#ffffff" opacity="0.75"/>
+
+  <!-- Bottom Emerald Orb -->
+  <circle cx="256" cy="356" r="32" fill="url(#greenGlow)" filter="url(#glowFilter)"/>
+  <circle cx="248" cy="348" r="9" fill="#ffffff" opacity="0.75"/>
+
+  <!-- Left Cyan Orb -->
+  <circle cx="136" cy="236" r="32" fill="url(#cyanGlow)" filter="url(#glowFilter)"/>
+  <circle cx="128" cy="228" r="9" fill="#ffffff" opacity="0.75"/>
+
+  <!-- Central Super-Critical Orb -->
+  <circle cx="256" cy="236" r="54" fill="#00d2ff" filter="url(#glowFilter)"/>
+  <circle cx="256" cy="236" r="44" fill="#ffffff"/>
+  <circle cx="244" cy="224" r="14" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Brand Typography -->
+  <text x="256" y="442" text-anchor="middle" font-family="'Outfit', 'Rajdhani', system-ui, sans-serif" font-weight="900" font-size="46" fill="#ffffff" letter-spacing="4">ORB CLASH</text>
+  <text x="256" y="476" text-anchor="middle" font-family="'Outfit', 'Rajdhani', system-ui, sans-serif" font-weight="800" font-size="16" fill="#00d2ff" letter-spacing="6">CHAIN REACTION</text>
+</svg>
+
